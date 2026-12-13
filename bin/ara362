@@ -1,0 +1,36 @@
+#!/bin/sh
+# Lançador do ARA 362 — Teoria analítica dos números em Raku.
+# Acha o raku (Rakudo) em $RAKU, ~/rakudo ou PATH.
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+export ARA362_HOME="$DIR"
+
+RAKU_BIN=""
+if [ -n "${RAKU:-}" ] && [ -x "$RAKU" ]; then
+  RAKU_BIN="$RAKU"
+fi
+# candidatos a home: $HOME e dois níveis acima do projeto
+for h in ${HOME:-} "$(CDPATH= cd -- "$DIR/../.." && pwd)"; do
+  if [ -z "$RAKU_BIN" ] && [ -x "$h/rakudo/root/usr/bin/raku" ]; then
+    RAKU_BIN="$h/rakudo/root/usr/bin/raku"
+    LD_LIBRARY_PATH="$h/rakudo/root/usr/lib/x86_64-linux-gnu:$h/rakudo/root/usr/lib/moar${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    export LD_LIBRARY_PATH
+    NQP_HOME="$h/rakudo/root/usr/share/nqp"
+    RAKUDO_HOME="$h/rakudo/root/usr/lib/perl6"
+    export NQP_HOME RAKUDO_HOME
+  fi
+done
+if [ -z "$RAKU_BIN" ] && command -v raku >/dev/null 2>&1; then
+  RAKU_BIN=$(command -v raku)
+fi
+if [ -z "$RAKU_BIN" ]; then
+  echo "Erro: raku (Rakudo) não encontrado (procurei \$RAKU, ~/rakudo e PATH)." >&2
+  echo "Instale com: sudo apt-get install -y rakudo" >&2
+  exit 1
+fi
+
+if [ "$1" = "test" ]; then
+  shift
+  exec "$RAKU_BIN" "$DIR/tests/testes.raku" "$@"
+fi
+
+exec "$RAKU_BIN" "$DIR/src/main.raku" "$@"
