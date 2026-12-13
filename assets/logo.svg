@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <rect width="360" height="360" rx="14" fill="#f3ead2"/>
+  <rect x="12" y="12" width="336" height="336" fill="none" stroke="#1a1512" stroke-width="3"/>
+  <line x1="32" y1="52" x2="328" y2="52" stroke="#1a1512" stroke-width="3"/>
+  <line x1="32" y1="58" x2="328" y2="58" stroke="#1a1512" stroke-width="1"/>
+  <text x="180" y="44" fill="#1a1512" font-family="Georgia, serif" font-size="17" letter-spacing="4" text-anchor="middle">GAZETA</text>
+  <text x="180" y="196" fill="#1a1512" font-family="Georgia, serif" font-size="118" font-weight="bold" text-anchor="middle">π(x)</text>
+  <line x1="52" y1="224" x2="308" y2="224" stroke="#1a1512" stroke-width="1"/>
+  <text x="180" y="252" fill="#1a1512" font-family="Georgia, serif" font-size="21" font-style="italic" text-anchor="middle">os primos, em média</text>
+  <g transform="rotate(-7 262 306)">
+    <rect x="182" y="288" width="160" height="36" fill="none" stroke="#a33327" stroke-width="3"/>
+    <text x="262" y="312" fill="#a33327" font-family="Courier New, monospace" font-size="17" font-weight="bold" text-anchor="middle">ARA 362</text>
+  </g>
+  <text x="84" y="316" fill="#1a1512" font-family="Courier New, monospace" font-size="14" text-anchor="middle">nº 362</text>
+</svg>
